@@ -1,0 +1,3 @@
+*.keytab
+*.retry
+.vault_pass
