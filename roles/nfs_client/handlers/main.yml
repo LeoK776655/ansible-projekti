@@ -1,0 +1,4 @@
+- name: restart rpc gssd
+  systemd:
+    name: rpc-gssd
+    state: restarted

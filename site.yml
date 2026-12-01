@@ -1,0 +1,49 @@
+- name: Create users
+  hosts: all
+  vars:
+    ansible_user: root
+  roles:
+    - user
+
+- name: Configure hosts file
+  hosts: all
+  become: true
+  tasks:
+    - name: Configure /etc/hosts
+      copy:
+        dest: /etc/hosts
+        content: |
+          127.0.0.1 localhost
+          {{ nfs_server_private_ip }} kdc.lab.example kdc
+          {{ nfs_client_private_ip }} client.lab.example client
+          ::1 localhost ip6-localhost ip6-loopback
+          ff02::1 ip6-allnodes
+          ff02::2 ip6-allrouters
+        owner: root
+        group: root
+        mode: "0644"
+
+- name: Configure firewall
+  hosts: all
+  become: true
+  roles:
+    - ufw
+
+- name: Configure server
+  hosts: kerberos_servers
+  become: true
+  vars_files:
+    - passwords.yml
+  roles:
+    - kerberos_server
+    - nfs_server
+
+- name: Configure client
+  hosts: kerberos_clients
+  become: true
+  vars_files:
+    - passwords.yml
+  roles:
+    - kerberos_client
+    - nfs_client
+

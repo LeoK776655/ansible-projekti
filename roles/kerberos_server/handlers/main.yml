@@ -1,0 +1,9 @@
+- name: restart kdc
+  systemd:
+    name: krb5-kdc
+    state: restarted
+
+- name: restart kerberos admin
+  systemd:
+    name: krb5-admin-server
+    state: restarted

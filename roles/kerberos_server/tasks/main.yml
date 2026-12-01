@@ -1,0 +1,114 @@
+- name: Set hostname
+  hostname:
+    name: kdc.lab.example
+
+- name: Install Kerberos server
+  apt:
+    name:
+      - krb5-kdc
+      - krb5-admin-server
+
+- name: Configure Kerberos
+  copy:
+    src: "{{ playbook_dir }}/files/krb5.conf"
+    dest: /etc/krb5.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: 
+    - restart kdc
+    - restart kerberos admin
+
+- name: Configure KDC
+  copy:
+    src: kdc.conf
+    dest: /etc/krb5kdc/kdc.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - restart kdc
+    - restart kerberos admin
+
+- name: Configure ACL
+  copy:
+    src: kadm5.acl
+    dest: /etc/krb5kdc/kadm5.acl
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart kerberos admin
+
+- name: Create Kerberos database
+  command:
+    cmd: kdb5_util -r LAB.EXAMPLE create -s
+    stdin: |
+      {{ master_password }}
+      {{ master_password }}
+    creates: /var/lib/krb5kdc/principal
+  no_log: true
+
+- name: List principals
+  command: kadmin.local listprincs
+  register: principals
+  changed_when: false
+
+- name: Create user principal
+  command:
+    cmd: kadmin.local addprinc sj
+    stdin: |
+      {{ user_password }}
+      {{ user_password }}
+  when: "'sj@LAB.EXAMPLE' not in principals.stdout_lines"
+  no_log: true
+
+- name: Create admin principal
+  command:
+    cmd: kadmin.local addprinc sj/admin
+    stdin: |
+      {{ admin_password }}
+      {{ admin_password }}
+  when: "'sj/admin@LAB.EXAMPLE' not in principals.stdout_lines"
+  no_log: true
+
+- name: Create NFS principal
+  command: kadmin.local addprinc -randkey nfs/kdc.lab.example
+  when: "'nfs/kdc.lab.example@LAB.EXAMPLE' not in principals.stdout_lines"
+
+- name: Create client principal
+  command: kadmin.local addprinc -randkey host/client.lab.example
+  when: "'host/client.lab.example@LAB.EXAMPLE' not in principals.stdout_lines"
+
+- name: Check server keytab
+  stat:
+    path: /etc/krb5.keytab
+  register: keytab_file
+
+- name: List keytab principals
+  command: klist -k /etc/krb5.keytab
+  register: keytab
+  changed_when: false
+  when: keytab_file.stat.exists
+
+- name: Create server keytab
+  command: kadmin.local ktadd -norandkey nfs/kdc.lab.example
+  when: not keytab_file.stat.exists or 'nfs/kdc.lab.example@LAB.EXAMPLE' not in keytab.stdout.split()
+
+- name: Secure keytab
+  file:
+    path: /etc/krb5.keytab
+    owner: root
+    group: root
+    mode: "0600"
+
+- name: Enable and start KDC
+  systemd:
+    name: krb5-kdc
+    enabled: true
+    state: started
+
+- name: Enable and start Kerberos admin
+  systemd:
+    name: krb5-admin-server
+    enabled: true
+    state: started

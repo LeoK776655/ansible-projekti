@@ -1,0 +1,33 @@
+- name: Create a group sudoless
+  group:
+    name: sudoless
+    state: present
+
+- name: Create user 
+  user:
+      name: ansam
+      state: present
+      groups: sudoless
+      append: true
+      shell: /bin/bash
+      create_home: true
+
+- name: SSH KEY
+  authorized_key:
+      user: ansam
+      state: present
+      key: "{{ lookup('file', '~/.ssh/kerberos_key.pub') }}"
+
+- name: passwordless sudo
+  copy:
+      dest: /etc/sudoers.d/sudoless
+      content: "%sudoless ALL =(ALL:ALL) NOPASSWD: ALL\n"
+      owner: root
+      group: root
+      mode: "0644"
+
+- name: Create NFS user
+  user:
+    name: sj
+    shell: /bin/bash
+    state: present

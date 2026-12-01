@@ -1,0 +1,45 @@
+- name: Install NFS server
+  apt:
+    name: nfs-kernel-server
+
+- name: Create shared directory
+  file:
+    path: /srv/nfs/shared
+    state: directory
+    owner: sj
+    group: sj
+    mode: "0755"
+
+- name: Configure identity mapping
+  copy:
+    src: "{{ playbook_dir }}/files/idmapd.conf"
+    dest: /etc/idmapd.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart nfs server
+
+- name: Configure NFS
+  copy:
+    src: nfs.conf
+    dest: /etc/nfs.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart nfs server
+
+- name: Configure exports
+  copy:
+    dest: /etc/exports
+    content: |
+      /srv/nfs/shared {{ nfs_client_private_ip }}/32(rw,sec=krb5p)
+    owner: root
+    group: root
+    mode: "0644"
+  notify: reload nfs exports
+
+- name: Enable and start NFS server
+  systemd:
+    name: nfs-server
+    enabled: true
+    state: started
