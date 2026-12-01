@@ -19,7 +19,7 @@ You need to have Ansible installed on the computer you intend to run the playboo
 ```
 sudo apt update && sudo apt install ansible
 ```
-This project has been built around Debian 13 operating system. In theory it should work on Debian 12 and Ubuntu 22.04/24.04 but has not tested. 
+This project has been built around Debian 13 operating system. In theory it should work on Debian 12 and Ubuntu 22.04/24.04 but has not been tested. 
 
 ## Project 
 
