@@ -4,7 +4,7 @@
 
 ### Table of contents
 
-- [Prerequisites](#presiquites)
+- [Prerequisites](#prerequisites)
 - [Project](#project)
 - [Installation](#installation)
 - [Sources](#sources)
@@ -12,6 +12,10 @@
 
 
 This GitHub repository includes the necessary IaC to setup NFS and Kerberos on new servers. It will install the necessary packages and make sure everything is setup to be ready for use. This was made as a small project for Tero Karvinen's course on server management.
+
+## Structure
+
+![structure](images/projekti_rakenne.png)
 
 ## Prerequisites
 
@@ -40,6 +44,32 @@ Move to the cloned directory
 ```
 cd ansible-projekti
 ```
+### Generate SSH
+
+the `user` role expects a public key named `~/.ssh/kerberos_key.pub`. Generate it and check that your root SSH key is authorized on both target servers.
+```
+ssh-keygen -f ~/.ssh/kerberos_key
+```
+### Configure `host.ini`
+
+The next step is to configure the `host.ini` file.
+
+IMAGE HERE
+
+You should be able to figure out what to put where from the image on top.
+
+### Create your own `passwords.yml`
+The projects own `passwords.yml` is encrypted with Ansible Vault. Because you do not know the password you have to remove the file and create your own.
+```
+rm passwords.yml
+ansible-vault create passwords.yml
+```
+*Note that the new passwords.yml file will be opened with the editor Vi. You can change the editor by putting `EDITOR=example` before any command.*
+
+Below you can see what the `passwords.yml` files contents should look like.
+
+IMAGE HERE
+
 
 
 ## Sources
