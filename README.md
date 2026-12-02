@@ -28,7 +28,7 @@ sudo apt update && sudo apt install git ansible
 This project has been built around Debian 13 operating system. In theory it should work on Debian 12 and Ubuntu 22.04/24.04 but has not been tested. 
 
 ## Project 
-The playbook will create a default Linux user called `sj` on both hosts. It sets `sj` as the owner of the `nfs_server` role and owner of the shared folder. `sj` will also create the Kerberos principals `sj` and `sj/admin`.
+The playbook will create a default Linux user called `sj` on both hosts. It sets `sj` as the owner of the `nfs_server` role and owner of the shared folder. Ansible will also create the Kerberos principals `sj` and `sj/admin` using `kadmin`.
 
 If you wish to change to a different username change `sj` in the `user`, `nfs_server`, `kerberos_server` and `kerberos_client` roles to a desired outcome before running the playbook.
 
@@ -37,7 +37,7 @@ If you wish to change to a different username change `sj` in the `user`, `nfs_se
 - Every user, host and network service that are in the realm must be defined as **principals**.  
 - **Key Distribution Center** also known as KDC is the third party that manages authentication for the realm. In this setup the KDC will act as both the KDC and the NFS server.  
 
-In this project the server `kdc.lab.example` hosts the Kerberos database and the shared folder, the client `client.lab.example` will mount the shared folder to `/mnt/shared`. UFW will lock down the server so that only the clients private IP can reach the Kerberos `88, 749/tcp` and NFS `2049/tcp` ports.
+In this project the server `kdc.lab.example` hosts the Kerberos database and the shared folder, the client `client.lab.example` will mount the shared folder to `/mnt/shared`. UFW will lock down the server so that only the clients private IP can reach the Kerberos `88, 749/tcp` and NFS `2049/tcp` ports. Kerberos uses both TCP and UDP.
 
 
 ## Installation
