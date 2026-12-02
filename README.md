@@ -17,8 +17,8 @@ In this project the server `kdc.lab.example` hosts the Kerberos database and the
 
 ### Table of contents
 
-- [Prerequisites](#prerequisites)
 - [Project](#project)
+- [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Verification](#verification)
 - [Sources](#sources)
