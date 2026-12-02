@@ -4,7 +4,7 @@
 
 ### Table of contents
 
-- [Presiquites](#presiquites)
+- [Prerequisites](#presiquites)
 - [Project](#project)
 - [Installation](#installation)
 - [Sources](#sources)
@@ -13,7 +13,7 @@
 
 This GitHub repository includes the necessary IaC to setup NFS and Kerberos on new servers. It will install the necessary packages and make sure everything is setup to be ready for use. This was made as a small project for Tero Karvinen's course on server management.
 
-## Presiquites
+## Prerequisites
 
 You need to have Ansible and Git installed on the computer you intend to run the playbook from.  
 ```
@@ -30,8 +30,17 @@ This project has been built around Debian 13 operating system. In theory it shou
 In this project the server `kdc.lab.example` hosts the Kerberos database and the shared folder, the client `client.lab.example` will mount the shared folder to `mnt/shared`. UFW will lock down the server so that only the clients private IP can reach the Kerberos `88, 749/tcp` and NFS `2049/tcp` ports.
 
 
-
 ## Installation
+
+### Clone the repository
+```
+git clone https://github.com/LeoK776655/ansible-projekti.git
+```
+Move to the cloned directory
+```
+cd ansible-projekti
+```
+
 
 ## Sources
 
