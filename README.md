@@ -86,6 +86,52 @@ ansible-playbook --private-key ~/.ssh/kerberos_key --ask-vault-pass site.yml
 ```
 
 ## Verification
+This test was run using 2 different virtual machines. Test results are the same if done in a cloud environment.
+
+### Log in to client
+
+Log in to the client server and switch to the newly created user `sj`.
+```
+ssh -i ~/.ssh/kerberos_key ansam@YOUR_CLIENT_PUBLIC_IP
+sudo su - sj
+```
+### Test Kerberos
+
+First we test that Kerberos is active. We will try to see the shared folder without a Kerberos ticket, access should be denied.
+```
+ls /mnt/shared
+```
+You should not have permission to see it. Results in the image below.
+
+projekti_noticket
+
+### Request a Kerberos ticket and verify it
+First you have to initialize `sj` to Kerberos
+```
+kinit sj
+```
+It will ask you for the password you setup earlier to `passwords.yml`. More specifically the `user_password`.  
+Check if you have gotten a valid Kerberos ticket.
+```
+klist
+```
+projekti_kinitetc
+
+### Verify NFS mount and write access
+We will create an empty test file to the shared folder to test write access.
+```
+touch /mnt/shared/testfile
+```
+And after we will check if the file has been created to the shared folder.
+```
+ls -l /mnt/shared
+```
+It should be there, as seen in the picture below.
+projekti_testfile
+
+
+### With the verification tests done you should be all setup.
+ 
 
 ## Sources
 
