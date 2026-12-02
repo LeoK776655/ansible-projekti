@@ -3,13 +3,13 @@
     name: ufw
 
 - name: Allow SSH
-  community.general.ufw:
+  ufw:
     rule: allow
     port: "22"
     proto: tcp
 
 - name: Allow Kerberos
-  community.general.ufw:
+  ufw:
     rule: allow
     from_ip: "{{ nfs_client_private_ip }}"
     port: "88"
