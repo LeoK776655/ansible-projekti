@@ -26,6 +26,10 @@ sudo apt update && sudo apt install git ansible
 This project has been built around Debian 13 operating system. In theory it should work on Debian 12 and Ubuntu 22.04/24.04 but has not been tested. 
 
 ## Project 
+The playbook will create a default Linux user called `sj` on both hosts. It sets `sj` as the owner of the `nfs_server` role and owner of the shared folder. `sj` will also create the Kerberos principals `sj` and `sj/admin`.
+
+If you wish to change to a different username change `sj` in the `user`, `nfs_server`, `kerberos_server` and `kerberos_client` roles to a desired outcome before running the playbook.
+
 - This project automates a secure network file sharing environment by combining NFSv4 and Kerberos.  
 - **The realm** is the admin domain controlled by Kerberos. The realm is written in uppercase, in this project it is `LAB.EXAMPLE` which you can configure later.  
 - Every user, host and network service that are in the realm must be defined as **principals**.  
@@ -54,7 +58,7 @@ ssh-keygen -f ~/.ssh/kerberos_key
 
 The next step is to configure the `host.ini` file.
 
-IMAGE HERE
+![hostini](images/projekti_host.ini_example.png)
 
 You should be able to figure out what to put where from the image on top.
 
@@ -68,7 +72,7 @@ ansible-vault create passwords.yml
 
 Below you can see what the `passwords.yml` files contents should look like.
 
-IMAGE HERE
+![passwordsYAML](images/projekti_ansiblevault_password.png)
 
 
 
