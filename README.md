@@ -103,7 +103,7 @@ ls /mnt/shared
 ```
 You should not have permission to see it. Results in the image below.
 
-projekti_noticket
+![noticket](images/projekti_noticket.png)
 
 ### Request a Kerberos ticket and verify it
 First you have to initialize `sj` to Kerberos
@@ -115,7 +115,7 @@ Check if you have gotten a valid Kerberos ticket.
 ```
 klist
 ```
-projekti_kinitetc
+![kinietc](images/projekti_kinitetc.png)
 
 ### Verify NFS mount and write access
 We will create an empty test file to the shared folder to test write access.
@@ -127,7 +127,8 @@ And after we will check if the file has been created to the shared folder.
 ls -l /mnt/shared
 ```
 It should be there, as seen in the picture below.
-projekti_testfile
+
+![testfile](images/projekti_testfile.png)
 
 
 ### With the verification tests done you should be all setup.
