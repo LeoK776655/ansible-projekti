@@ -2,6 +2,12 @@
 
 ## Authors: Leo Kujanpää, Samuel Jukuri
 
+
+## Structure
+
+![structure](images/projekti_rakenne.png)
+
+
 ### Table of contents
 
 - [Prerequisites](#prerequisites)
@@ -11,12 +17,7 @@
 - [Sources](#sources)
 
 
-
 This GitHub repository includes the necessary IaC to setup NFS and Kerberos on new servers. It will install the necessary packages and make sure everything is setup to be ready for use. This was made as a small project for Tero Karvinen's course on server management.
-
-## Structure
-
-![structure](images/projekti_rakenne.png)
 
 ## Prerequisites
 
