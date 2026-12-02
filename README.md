@@ -7,6 +7,7 @@
 - [Prerequisites](#prerequisites)
 - [Project](#project)
 - [Installation](#installation)
+- [Verification](#verification)
 - [Sources](#sources)
 
 
@@ -44,7 +45,7 @@ In this project the server `kdc.lab.example` hosts the Kerberos database and the
 ```
 git clone https://github.com/LeoK776655/ansible-projekti.git
 ```
-Move to the cloned directory
+Move to the cloned directory. We will do all the work from this directory.
 ```
 cd ansible-projekti
 ```
@@ -57,6 +58,10 @@ ssh-keygen -f ~/.ssh/kerberos_key
 ### Configure `host.ini`
 
 The next step is to configure the `host.ini` file.
+
+```
+nano host.ini
+```
 
 ![hostini](images/projekti_host.ini_example.png)
 
@@ -74,7 +79,13 @@ Below you can see what the `passwords.yml` files contents should look like.
 
 ![passwordsYAML](images/projekti_ansiblevault_password.png)
 
+### Running the playbook
+Make sure the SSH key you generated earlier is passed onto the playbook before trying to run it.
+```
+ansible-playbook --private-key ~/.ssh/kerberos_key --ask-vault-pass site.yml
+```
 
+## Verification
 
 ## Sources
 
